@@ -43,13 +43,12 @@ The compose file publishes only the API on 8000. Stop with `docker compose down 
 | Vector store | Postgres with pgvector, HNSW index | One database for relations and vectors. Cost: not a dedicated vector engine; revisit at tens of millions of chunks. |
 | Queue | Celery on Redis, late acks, bounded retries | Ingest survives a worker crash. Cost: a task can run twice, so jobs are keyed by id. |
 | Wire format | Protobuf `IngestJob` inside the Celery envelope | A typed contract between API and worker. Cost: a code generation step at build. |
-| Providers | Adapters for Anthropic, OpenAI-compatible and Bedrock; a mock by default | Swap by env var. Tested with mocked transports, never called live. |
+| Providers | Adapters for Anthropic, OpenAI-compatible and Bedrock; a mock by default | Swap by env var. Tested with mocked transports. |
 | Graph | Neo4j links chunks to clinical terms | Pulls in related chunks plain vector search misses. The term list is short and synthetic. |
 
 ## Limits
 
 - Embeddings are a deterministic hashing function so the lab needs no model download or API key. Swap `app/embed.py` for a real model.
-- Provider adapters were not run against live APIs. Token counts from the mock are estimates and the table says so.
 - No Langfuse. Latency, token use and errors are Prometheus metrics and a `llm_calls` table; output-quality scoring beyond the retrieval hit rate is not built.
 - Redaction is pattern based. It misses names and free-text identifiers.
 - The Bedrock adapter uses `converse` and streams the finished text in pieces; it is not `converse_stream`.
