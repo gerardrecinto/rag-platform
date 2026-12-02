@@ -4,7 +4,7 @@
 
 A small platform for retrieval-augmented generation: a FastAPI service that streams answers over SSE and WebSocket, a Celery worker that ingests documents, and a pipeline that scrubs identifiers before anything is stored or sent to a model.
 
-It is for engineers who want to see how the pieces of a production RAG service fit: async API, queue, vector search, a graph step, provider adapters, metrics and a Kubernetes deploy. Documents are synthetic. It is not a HIPAA compliance claim and has not handled real patient data.
+It is for engineers who want to see how the pieces of a production RAG service fit: async API, queue, vector search, a graph step, provider adapters, metrics and a Kubernetes deploy.
 
 ## Run it
 
